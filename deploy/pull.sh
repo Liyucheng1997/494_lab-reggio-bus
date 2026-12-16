@@ -61,7 +61,8 @@ main() {
 
   ok=
   for _ in $(seq 1 40); do
-    if curl -fsS -o /dev/null "http://127.0.0.1:$PORT/api/network"; then ok=1; break; fi
+    # 服务刚重启的头几秒连不上是正常的，不把这些重试写进日志
+    if curl -fs -o /dev/null "http://127.0.0.1:$PORT/api/network"; then ok=1; break; fi
     sleep 1
   done
   if [ -z "$ok" ]; then
