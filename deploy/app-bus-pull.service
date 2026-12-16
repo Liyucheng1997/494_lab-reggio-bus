@@ -1,0 +1,12 @@
+[Unit]
+Description=app-bus: deploy the latest main from GitHub if it changed
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Nice=10
+# 构建通常一两分钟；卡住时不要一直占着
+TimeoutStartSec=20min
+ExecStart=/usr/bin/bash /opt/apps/bus/repo/deploy/pull.sh

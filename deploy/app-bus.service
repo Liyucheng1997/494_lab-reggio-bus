@@ -1,0 +1,20 @@
+[Unit]
+Description=app-bus (雷焦实时公交 Reggio Bus Live)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+# current 是指向 releases/<时间> 的软链接，发布时原子切换
+WorkingDirectory=/opt/apps/bus/current
+# BUSONE_CONTACT 放在这里，不进版本库
+EnvironmentFile=/opt/apps/bus/.env
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=384
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 4494
+Restart=always
+RestartSec=3
+MemoryMax=600M
+
+[Install]
+WantedBy=multi-user.target
