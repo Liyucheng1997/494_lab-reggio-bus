@@ -5,9 +5,13 @@ import "./styles.css";
 import { sizeScript } from "@/lib/scale";
 export const metadata: Metadata = {
   icons: {
-    icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    icon: {
+      url: "/favicon.svg?v=arrival",
+      type: "image/svg+xml",
+      sizes: "any",
+    },
     apple: {
-      url: "/bus-180.png?v=bridge",
+      url: "/bus-180.png?v=arrival",
       sizes: "180x180",
       type: "image/png",
     },

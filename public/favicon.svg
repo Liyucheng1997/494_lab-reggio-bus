@@ -1,13 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" role="img" aria-labelledby="mark">
-  <title id="mark">Reggio Bus Live</title>
-  <rect width="16" height="16" rx="4" fill="#104F41"/>
-  <circle cx="10.6" cy="4.3" r="2.7" fill="#FF703B"/>
-  <path d="M1 8Q7 -4.7 14 8" stroke="#104F41" fill="#104F41"/>
-  <path d="M1.5 8Q7.3 -2.6 13 7.5L14.5 11Q14.8 12 13.8 12H2.2Q1.5 12 1.5 11.3Z" fill="#FFF6DD"/>
-  <path d="M3.3 7Q7.4 1 11.2 7ZM2.5 8H5V10H2.5ZM6 8H8V10H6ZM9 8H12L13 10H9Z" fill="#104F41"/>
-  <path d="M6 4L5.5 7.5M8.5 4L9 7.5" stroke="#FFF6DD"/>
-  <g stroke="#104F41" stroke-width=".65" fill="#FFF6DD">
-    <circle cx="4.5" cy="12.25" r="1.5"/>
-    <circle cx="11.25" cy="12.25" r="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Reggio Bus Live</title>
+  <rect width="128" height="128" rx="33" fill="#104F41"/>
+  <g fill="#FFF6DD">
+    <rect x="28" y="89" width="14" height="21" rx="5"/>
+    <rect x="76" y="89" width="14" height="21" rx="5"/>
+    <path d="M20 39Q20 23 36 21Q59 18 82 21Q98 23 98 39V85Q98 100 83 100H35Q20 100 20 85Z"/>
   </g>
+  <g fill="#104F41">
+    <rect x="40" y="24" width="24" height="8" rx="4"/>
+    <rect x="28" y="40" width="62" height="32" rx="6"/>
+    <circle cx="38" cy="85" r="7"/>
+    <circle cx="80" cy="85" r="7"/>
+  </g>
+  <path fill="#104F41" d="M94.5 57Q77 40.5 77 31A19 19 0 1 1 115 31Q115 40.5 97.5 57Q96 58.5 94.5 57Z" stroke="#104F41" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M94.5 57Q77 40.5 77 31A19 19 0 1 1 115 31Q115 40.5 97.5 57Q96 58.5 94.5 57Z" fill="#FF693A"/>
+  <circle cx="96" cy="31" r="9" fill="#FFF6DD"/>
 </svg>

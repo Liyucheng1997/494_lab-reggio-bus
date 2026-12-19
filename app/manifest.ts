@@ -9,12 +9,12 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#fffdf6",
     icons: [
       ...[192, 512].map((size) => ({
-        src: "/bus-" + size + ".png?v=bridge",
+        src: "/bus-" + size + ".png?v=arrival",
         sizes: size + "x" + size,
         type: "image/png",
       })),
       {
-        src: "/bus-maskable-512.png",
+        src: "/bus-maskable-512.png?v=arrival",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
