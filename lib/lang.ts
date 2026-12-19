@@ -2,7 +2,12 @@ export type Lang = "zh" | "it" | "en";
 export const languages = { zh: "中文", it: "Italiano", en: "English" };
 export const words = {
   zh: {
-    commutes: "常用行程",
+    commutes: "我的行程",
+    departIn: "分钟后发车",
+    followBus: "跟随车辆",
+    viewBus: "查看车辆",
+    directOnly: "仅直达",
+    showFirst: "置顶查看",
     emptyTrips: "先添加「回家」或「上班」，以后打开就能看到下一班车。",
     distanceFromStop: "距上车站直线约",
     goHome: "回家",
@@ -121,7 +126,12 @@ export const words = {
     lost: "该班次已离开或暂无更新",
   },
   it: {
-    commutes: "Percorsi frequenti",
+    commutes: "I miei viaggi",
+    departIn: "min alla partenza",
+    followBus: "Segui il bus",
+    viewBus: "Vedi autobus",
+    directOnly: "Solo diretti",
+    showFirst: "Mostra per primo",
     emptyTrips:
       "Aggiungi Casa o Lavoro: all’apertura vedrai subito la prossima partenza.",
     distanceFromStop: "Distanza in linea d’aria dalla partenza",
@@ -251,6 +261,11 @@ export const words = {
   },
   en: {
     commutes: "My trips",
+    departIn: "min to departure",
+    followBus: "Follow bus",
+    viewBus: "View bus",
+    directOnly: "Direct only",
+    showFirst: "Show first",
     emptyTrips:
       "Add Home or Work and the next departure shows as soon as you open the site.",
     distanceFromStop: "Straight-line distance to boarding stop",

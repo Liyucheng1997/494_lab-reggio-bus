@@ -118,6 +118,7 @@ export default function Planner({
     [b, to] = useState<Stop | undefined>(
       draft ? stops.get(draft.to) : undefined,
     );
+  const [directOnly, setDirectOnly] = useState(false);
   const [name, setName] = useState(draft?.name || "");
   const [plans, setPlans] = useState<Plan[]>(),
     [busy, setBusy] = useState(false),
@@ -129,6 +130,7 @@ export default function Planner({
     setPlans(undefined);
     setError(false);
   }, [a, b]);
+  const visiblePlans = plans?.filter((p) => !directOnly || p.length === 1);
   async function search() {
     if (!a || !b) return;
     setBusy(true);
@@ -146,14 +148,23 @@ export default function Planner({
     }
   }
   return (
-    <div className="planner">
+    <div className={draft ? "planner editing" : "planner"}>
       {draft && (
         <button className="back" onClick={onBack}>
           <ChevronLeft size={17} />
           {w.back}
         </button>
       )}
-      <h2>{draft ? (draft.id ? w.editJourney : w.newJourney) : w.plan}</h2>
+      {draft ? (
+        <h2>{draft.id ? w.editJourney : w.newJourney}</h2>
+      ) : (
+        <div className="planSky">
+          <div className="cityTitle">
+            <small>REGGIO EMILIA</small>
+            <h2>{w.plan}</h2>
+          </div>
+        </div>
+      )}
       {draft && (
         <>
           <label className="journeyName">
@@ -174,21 +185,35 @@ export default function Planner({
           </div>
         </>
       )}
-      <fieldset disabled={busy}>
-        <Picker label={w.from} value={a} choose={from} stops={all} w={w} />
-        <button
-          className="swap"
-          title={w.swap}
-          onClick={() => {
-            from(b);
-            to(a);
-          }}
-        >
-          <ArrowDownUp size={18} />
-        </button>
-        <Picker label={w.to} value={b} choose={to} stops={all} w={w} />
-      </fieldset>
-      <p className="muted">{w.hint}</p>
+      <div className="planTicket">
+        <fieldset disabled={busy}>
+          <Picker label={w.from} value={a} choose={from} stops={all} w={w} />
+          <button
+            className="swap"
+            title={w.swap}
+            onClick={() => {
+              from(b);
+              to(a);
+            }}
+          >
+            <ArrowDownUp size={18} />
+          </button>
+          <Picker label={w.to} value={b} choose={to} stops={all} w={w} />
+        </fieldset>
+        <div className="planPrefs">
+          <p className="muted">{w.hint}</p>
+          {!draft && (
+            <label>
+              <input
+                type="checkbox"
+                checked={directOnly}
+                onChange={(e) => setDirectOnly(e.target.checked)}
+              />
+              {w.directOnly}
+            </label>
+          )}
+        </div>
+      </div>
       {draft ? (
         <>
           <button
@@ -223,6 +248,45 @@ export default function Planner({
           >
             {busy ? w.loading : w.go}
           </button>
+          {error && <p>{w.error}</p>}
+          {visiblePlans?.length === 0 && (
+            <p className="empty">{plans?.length ? w.busy : w.noPlan}</p>
+          )}
+          {visiblePlans?.map((plan, i) => (
+            <div className="plan" key={i}>
+              <strong>
+                {clock(plan[0].time)} → {clock(plan.at(-1)!.until)}
+              </strong>{" "}
+              · {plan.length === 1 ? w.direct : w.transfer + " × 1"}
+              {" · "}
+              {Math.ceil((plan.at(-1)!.until - plan[0].time) / 60)} {w.min}
+              {plan.map((l, index) => (
+                <button
+                  key={l.trip}
+                  className="listItem"
+                  onClick={() => onLine(l)}
+                >
+                  <Badge line={lines.get(l.line)} />
+                  <span className="grow">
+                    {index > 0 && (
+                      <small className="transferWait">
+                        {w.transfer} ·{" "}
+                        {Math.floor((l.time - plan[index - 1].until) / 60)}{" "}
+                        {w.min}
+                      </small>
+                    )}
+                    {stops.get(l.from)?.name} → {stops.get(l.end)?.name}
+                    <small>
+                      {clock(l.time)} ·{" "}
+                      {l.delay == null ? w.scheduled : w.predicted} ·{" "}
+                      {l.platform}
+                    </small>
+                  </span>
+                  <ChevronRight size={16} />
+                </button>
+              ))}
+            </div>
+          ))}
           {a && b && a.id !== b.id && (
             <button
               className="textBtn"
@@ -243,34 +307,6 @@ export default function Planner({
               <ArrowUpRight size={16} />
             </a>
           )}
-          {error && <p>{w.error}</p>}
-          {plans?.length === 0 && <p className="empty">{w.noPlan}</p>}
-          {plans?.map((plan, i) => (
-            <div className="plan" key={i}>
-              <strong>
-                {clock(plan[0].time)} → {clock(plan.at(-1)!.until)}
-              </strong>{" "}
-              · {plan.length === 1 ? w.direct : w.transfer + " × 1"}
-              {plan.map((l) => (
-                <button
-                  key={l.trip}
-                  className="listItem"
-                  onClick={() => onLine(l)}
-                >
-                  <Badge line={lines.get(l.line)} />
-                  <span className="grow">
-                    {stops.get(l.from)?.name} → {stops.get(l.end)?.name}
-                    <small>
-                      {clock(l.time)} ·{" "}
-                      {l.delay == null ? w.scheduled : w.predicted} ·{" "}
-                      {l.platform}
-                    </small>
-                  </span>
-                  <ChevronRight size={16} />
-                </button>
-              ))}
-            </div>
-          ))}
         </>
       )}
     </div>

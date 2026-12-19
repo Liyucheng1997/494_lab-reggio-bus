@@ -1,12 +1,17 @@
 :root {
-  --ink: #17243a;
-  --blue: #205df5;
-  --muted: #758196;
-  --border: #e9edf3;
-  --shadow: 0 3px 14px #253c6416, 0 1px 3px #253c6414;
+  --ink: #103e36;
+  --soft: #ebf0e2;
+  --sand: #f4efe2;
+  --paper: #fffdf6;
+  --orange: #d84a18;
+  --accent: #104f41;
+  --muted: #607169;
+  --border: #e9e5d7;
+  --shadow: 0 3px 14px #483a2716, 0 1px 3px #483a2714;
   --panel: min(33vw, 398px);
   --edge: 24px;
   --head: 72px;
+  --gutter: 21px;
 }
 * {
   box-sizing: border-box;
@@ -55,7 +60,7 @@ a {
 @media (hover: hover) {
   button:hover,
   a:hover {
-    color: var(--blue);
+    color: var(--accent);
   }
 }
 button:disabled {
@@ -65,7 +70,7 @@ button:disabled {
 button:focus-visible,
 a:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 svg {
@@ -77,7 +82,7 @@ input {
   outline: 0;
 }
 input::placeholder {
-  color: #8792a5;
+  color: var(--muted);
 }
 h1,
 h2,
@@ -108,17 +113,17 @@ small {
   line-height: 1.5;
 }
 .blue {
-  color: var(--blue) !important;
+  color: var(--accent) !important;
 }
 .green {
-  color: #069464;
+  color: #0b7754;
 }
 .orange {
-  color: #df6a1a;
+  color: #c45727;
 }
 main {
   height: 100dvh;
-  background: #ecf0f3;
+  background: var(--sand);
 }
 header,
 nav,
@@ -132,7 +137,7 @@ header {
   height: var(--head);
   position: relative;
   z-index: 5;
-  background: white;
+  background: var(--paper);
   box-shadow: 0 1px 6px #26385915;
   padding: 0 30px;
   white-space: nowrap;
@@ -149,7 +154,7 @@ header {
 }
 .logo em {
   font-style: normal;
-  color: var(--blue);
+  color: var(--orange);
 }
 nav {
   height: 100%;
@@ -158,7 +163,7 @@ nav {
 }
 nav button {
   position: relative;
-  color: #58657a;
+  color: var(--muted);
   font-weight: 600;
   gap: 8px;
   height: 100%;
@@ -166,7 +171,7 @@ nav button {
   padding: 0 3px;
 }
 nav button.current {
-  color: var(--blue);
+  color: var(--accent);
   font-weight: 700;
 }
 nav button.current:after {
@@ -174,12 +179,12 @@ nav button.current:after {
   position: absolute;
   inset: auto 0 0;
   height: 3px;
-  background: var(--blue);
+  background: var(--orange);
   border-radius: 3px 3px 0 0;
 }
 .status {
   margin-left: auto;
-  color: #657085;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 550;
   gap: 9px;
@@ -200,11 +205,11 @@ nav button.current:after {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  color: #606e85;
+  color: var(--muted);
   flex: none;
 }
 .icon:hover {
-  background: #eef4ff;
+  background: var(--soft);
 }
 .spin {
   animation: rotate 1s linear infinite;
@@ -223,7 +228,7 @@ nav button.current:after {
 }
 .lang {
   margin-left: 14px;
-  border-left: 1px solid #dfe4ea;
+  border-left: 1px solid var(--border);
   padding-left: 22px;
 }
 .lang select,
@@ -235,7 +240,7 @@ nav button.current:after {
   opacity: 0;
 }
 label:focus-within {
-  color: var(--blue);
+  color: var(--accent);
 }
 .size {
   position: relative;
@@ -264,8 +269,8 @@ label:focus-within {
   padding: 0;
   border-radius: 12px;
   justify-content: center;
-  background: #eef4ff;
-  color: var(--blue);
+  background: var(--soft);
+  color: var(--accent);
 }
 .sizeMenu b {
   font-size: 18px;
@@ -275,7 +280,7 @@ label:focus-within {
 .sizeMenu .resetSize {
   justify-content: center;
   margin-top: 8px;
-  color: var(--blue);
+  color: var(--accent);
   font-weight: 650;
 }
 .stage,
@@ -290,7 +295,7 @@ label:focus-within {
   inset: 0;
 }
 .map {
-  background: #edf0eb;
+  background: var(--sand);
 }
 .mapWait {
   position: absolute;
@@ -319,7 +324,7 @@ label:focus-within {
   color: #fff;
   box-shadow: 0 2px 6px #16284c42;
   border: 2px solid #fff;
-  border-radius: 11px;
+  border-radius: 18px;
   font-size: 14px;
   font-weight: 800;
   line-height: 1;
@@ -344,12 +349,12 @@ label:focus-within {
   transform: translate(-50%, -50%) scale(1.17);
 }
 .chosen {
-  outline: 4px solid #174cff44;
+  outline: 4px solid #e65b2430;
 }
 .vehicle.highlight {
   box-shadow:
     0 0 0 3px #1248bb,
-    0 0 0 8px #2463ef38;
+    0 0 0 8px #174b3e22;
 }
 .journeys {
   padding: 14px 0 18px;
@@ -367,18 +372,16 @@ label:focus-within {
 .journeyBar {
   min-height: 34px;
 }
-.journeyBar > h2 {
-  margin-right: auto;
-}
+
 .journeyBar .icon {
-  background: #eef4ff;
+  background: var(--soft);
 }
 .journeyBar .icon:hover {
-  background: #dce9ff;
+  background: #dce8d9;
 }
 .presets button {
-  background: #eef4ff;
-  color: var(--blue);
+  background: var(--soft);
+  color: var(--accent);
   font-size: 13px;
   font-weight: 650;
   padding: 7px 10px;
@@ -386,7 +389,7 @@ label:focus-within {
   gap: 5px;
 }
 .presets button:hover {
-  background: #dce9ff;
+  background: #dce8d9;
 }
 .firstTrip {
   padding: 34px 6px 20px;
@@ -407,11 +410,11 @@ label:focus-within {
   gap: 8px;
 }
 .journeyName {
-  border: 1px solid #dee5ee;
+  border: 1px solid var(--border);
   padding: 13px;
   border-radius: 12px;
   font-size: 13px;
-  color: #62718a;
+  color: var(--muted);
   margin: 15px 0 9px;
 }
 .journeyName input {
@@ -424,8 +427,8 @@ label:focus-within {
   color: #c7354e;
 }
 .journey {
-  background: #f4f6fa;
-  border: 1.5px solid transparent;
+  background: var(--paper);
+  border: 1px solid #e8dfcc;
   border-radius: 16px;
   margin-top: 10px;
   padding: 12px 14px;
@@ -437,9 +440,9 @@ label:focus-within {
   cursor: pointer;
 }
 .journey.expanded {
-  background: #fff;
-  border-color: #a9c2ff;
-  box-shadow: 0 4px 16px #1855d312;
+  background: var(--paper);
+  border-color: #98b7a2;
+  box-shadow: 0 4px 16px #174b3e22;
 }
 .journeyTitle {
   display: grid;
@@ -454,8 +457,8 @@ label:focus-within {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: #e2ebff;
-  color: var(--blue);
+  background: var(--soft);
+  color: var(--accent);
 }
 .journeyTitle > b,
 .tripGPS > span {
@@ -478,7 +481,7 @@ label:focus-within {
   grid-area: 1 / 3 / 3 / 4;
   width: 30px;
   height: 30px;
-  color: #8a96a8;
+  color: var(--muted);
 }
 .journey > small {
   margin-top: 8px;
@@ -524,7 +527,7 @@ label:focus-within {
 }
 .tripTimes > span {
   font-size: 16px;
-  color: #8493ad;
+  color: var(--muted);
 }
 .tripTimes small {
   letter-spacing: 0;
@@ -534,7 +537,7 @@ label:focus-within {
   margin-top: 0;
   flex-wrap: wrap;
   font-weight: 600;
-  color: #50617f;
+  color: var(--muted);
   min-height: 20px;
 }
 .nextTimes {
@@ -545,7 +548,7 @@ label:focus-within {
   font-weight: 500;
 }
 .nextTimes b {
-  color: #4a5a74;
+  color: var(--ink);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -555,18 +558,18 @@ label:focus-within {
   margin-top: 9px;
   padding: 8px 10px;
   border-radius: 10px;
-  background: #e7efff;
-  color: #1855d3;
+  background: var(--soft);
+  color: var(--accent);
   font-size: 12.5px;
   font-weight: 650;
   gap: 6px;
 }
 .tripGPS:hover {
-  background: #dbe7ff;
+  background: #dce8d9;
 }
 .tripGPS.missing {
-  background: #e9edf3;
-  color: #66748a;
+  background: #dce8d9;
+  color: var(--muted);
 }
 .tripGPS small {
   margin-left: auto;
@@ -577,7 +580,7 @@ label:focus-within {
 }
 .tripLeg,
 .laterTrips {
-  border-top: 1px solid #e3e9f2;
+  border-top: 1px solid var(--border);
   margin-top: 10px;
   padding-top: 10px;
   font-size: 13px;
@@ -604,7 +607,7 @@ label:focus-within {
   background: #008861;
 }
 .legStop.leaveHere b {
-  background: #d83d54;
+  background: #c45727;
 }
 .legStop strong {
   font-weight: 800;
@@ -630,11 +633,11 @@ label:focus-within {
   font-size: 11px;
 }
 .legLocation b {
-  color: #1855d3;
+  color: var(--accent);
 }
 .legLocation svg {
   color: white;
-  background: #205df5;
+  background: var(--accent);
   border-radius: 50%;
   padding: 3px;
   animation: liveRing 1.8s ease-out infinite;
@@ -659,11 +662,7 @@ label:focus-within {
   .journeys {
     padding: 14px 0 24px;
   }
-  .journeyBar > h2 {
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -0.4px;
-  }
+
   .journeyBar .icon {
     width: 36px;
     height: 36px;
@@ -679,11 +678,11 @@ label:focus-within {
 .userPin,
 .pin:before {
   content: "";
-  background: var(--blue);
+  background: var(--accent);
   width: 14px;
   height: 14px;
   border: 2px solid white;
-  box-shadow: 0 0 0 10px #2061ff30;
+  box-shadow: 0 0 0 10px #e65b2430;
   border-radius: 50%;
   transform: translate(-50%, -50%);
 }
@@ -704,7 +703,7 @@ label:focus-within {
   bottom: 9px;
   width: 42px;
   height: 42px;
-  background: #205df5;
+  background: var(--accent);
   border-radius: 100% 100% 100% 12px;
   border: 3px solid white;
   transform: rotate(-45deg);
@@ -720,7 +719,7 @@ label:focus-within {
 .pinText {
   position: absolute;
   bottom: 57px;
-  background: #fff;
+  background: var(--paper);
   white-space: nowrap;
   font-size: 14px;
   max-width: 235px;
@@ -731,7 +730,7 @@ label:focus-within {
   padding: 7px 12px;
   border-radius: 9px;
   box-shadow: var(--shadow);
-  color: #144bd0;
+  color: var(--accent);
 }
 .tools {
   position: absolute;
@@ -751,7 +750,7 @@ label:focus-within {
 .search,
 .card,
 .stats {
-  background: white;
+  background: var(--paper);
   box-shadow: var(--shadow);
   border-radius: 13px;
 }
@@ -762,7 +761,7 @@ label:focus-within {
 }
 .mapButton:hover,
 .zoom button:hover {
-  background: #f6f9ff;
+  background: var(--paper);
 }
 .zoom {
   display: grid;
@@ -789,7 +788,7 @@ label:focus-within {
 }
 .pop button:hover,
 .pop a:hover {
-  background: #f1f5ff;
+  background: var(--soft);
 }
 .layerMenu {
   right: 54px;
@@ -802,7 +801,7 @@ label:focus-within {
 }
 .layerMenu a,
 .layerMenu svg {
-  color: var(--blue);
+  color: var(--accent);
 }
 .credits {
   position: absolute;
@@ -831,12 +830,12 @@ label:focus-within {
   gap: 6px;
   border-radius: 30px;
   font-size: 13px;
-  color: #59657a;
+  color: var(--muted);
   font-weight: 550;
   white-space: nowrap;
 }
 .stats svg {
-  color: var(--blue);
+  color: var(--accent);
   margin-right: 2px;
 }
 .stats b {
@@ -847,14 +846,14 @@ label:focus-within {
 .stats i {
   height: 16px;
   width: 1px;
-  background: #dce1ea;
+  background: #c7cebc;
   margin: 0 9px;
 }
 .toast,
 .mapError {
   top: 22px;
   bottom: auto;
-  background: #182941;
+  background: #164f40;
   color: white;
   z-index: 4;
   font-size: 13px;
@@ -887,9 +886,9 @@ label:focus-within {
   gap: 13px;
   height: 56px;
   padding: 0 18px;
-  color: #66758b;
+  color: var(--muted);
   flex-shrink: 0;
-  border-radius: 16px;
+  border-radius: 28px;
 }
 .search input {
   flex: 1;
@@ -900,15 +899,15 @@ label:focus-within {
   box-shadow:
     0 0 0 2px #3773ff,
     var(--shadow);
-  color: var(--blue);
+  color: var(--accent);
 }
 kbd {
   width: 23px;
   height: 23px;
-  border: 1px solid #dfe4ec;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: #f8fafc;
-  color: #8e9aae;
+  background: var(--paper);
+  color: var(--muted);
   display: grid;
   place-items: center;
   font: 13px Arial;
@@ -931,7 +930,7 @@ kbd {
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: #dbe2ec transparent;
-  padding: 0 21px;
+  padding: 0 var(--gutter);
 }
 .station,
 .shortcuts,
@@ -952,8 +951,8 @@ kbd {
   place-items: center;
   width: 47px;
   height: 47px;
-  background: #edf3ff;
-  color: var(--blue);
+  background: var(--soft);
+  color: var(--accent);
   border-radius: 14px;
   flex-shrink: 0;
 }
@@ -976,16 +975,16 @@ kbd {
   font-weight: 600;
   font-size: 13px;
   border-radius: 10px;
-  color: var(--blue);
-  background: #eff5ff;
+  color: var(--accent);
+  background: var(--soft);
 }
 .shortcuts a {
-  background: #f5f7fa;
-  color: #46556e;
+  background: var(--sand);
+  color: var(--ink);
 }
 .shortcuts > *:hover {
-  background: #e5edff;
-  color: var(--blue);
+  background: #dce8d9;
+  color: var(--accent);
 }
 .boardTitle {
   justify-content: space-between;
@@ -996,7 +995,7 @@ kbd {
   display: flex;
   align-items: center;
   font-size: 13px;
-  color: #607089;
+  color: var(--muted);
   font-weight: 550;
 }
 .arrival + .arrival,
@@ -1030,7 +1029,7 @@ kbd {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: #a9b3c2;
+  background: #c7cebc;
 }
 .badge {
   flex-shrink: 0;
@@ -1050,16 +1049,16 @@ kbd {
   align-items: baseline;
   gap: 4px;
   font-size: 12px;
-  color: #5a6980;
+  color: var(--muted);
   font-weight: 600;
 }
 .eta svg {
   align-self: center;
-  color: #08a474;
+  color: #0b7754;
   margin-right: 2px;
 }
 .eta .lucide-clock-3 {
-  color: #8e9ab0;
+  color: var(--muted);
 }
 .eta b {
   font-size: 24px;
@@ -1070,7 +1069,7 @@ kbd {
 .eta .due,
 .eta .later {
   font-size: 14px;
-  color: #05996b;
+  color: #0b7754;
   letter-spacing: 0;
 }
 .eta .later {
@@ -1078,7 +1077,7 @@ kbd {
 }
 .actions {
   border-radius: 12px;
-  background: #f5f8fe;
+  background: var(--sand);
   padding: 12px;
   margin-bottom: 12px;
 }
@@ -1096,7 +1095,7 @@ kbd {
 .busInfo button {
   font-weight: 650;
   font-size: 13px;
-  color: var(--blue);
+  color: var(--accent);
   margin-top: 9px;
 }
 .textBtn {
@@ -1135,7 +1134,7 @@ kbd {
 }
 .listItem svg,
 .timeline svg {
-  color: #8997ab;
+  color: var(--muted);
 }
 .listItem small {
   margin-top: 4px;
@@ -1150,7 +1149,7 @@ kbd {
   font-size: 15px;
 }
 .busInfo {
-  background: #edf4ff;
+  background: var(--soft);
   padding: 12px;
   margin: 15px 0;
   border-radius: 12px;
@@ -1165,7 +1164,7 @@ kbd {
   margin-top: 5px;
 }
 .busHeading span {
-  color: #536884;
+  color: var(--muted);
 }
 .busInfo button {
   width: 100%;
@@ -1174,13 +1173,13 @@ kbd {
 .direction {
   margin: 16px 0;
   display: block;
-  color: #63728b;
+  color: var(--muted);
   font-size: 13px;
 }
 .direction select {
   width: 100%;
   padding: 10px 5px;
-  border: 1px solid #dfe4ec;
+  border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--ink);
   margin-top: 6px;
@@ -1199,11 +1198,11 @@ kbd {
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 1px solid #dee5ee;
+  border: 1px solid var(--border);
   padding: 13px;
   border-radius: 12px;
   font-size: 13px;
-  color: #62718a;
+  color: var(--muted);
   margin-top: 8px;
 }
 .picker input {
@@ -1221,9 +1220,9 @@ kbd {
   right: 10px;
   top: 50%;
   transform: translateY(-50%);
-  background: #fff;
+  background: var(--paper);
   box-shadow: var(--shadow);
-  color: var(--blue);
+  color: var(--accent);
   border-radius: 50%;
   width: 35px;
   height: 35px;
@@ -1235,12 +1234,12 @@ kbd {
   padding: 13px;
   margin: 16px 0 10px;
   color: white;
-  background: var(--blue);
+  background: var(--accent);
   font-weight: 700;
 }
 .primary:hover {
   color: white;
-  background: #164bcb;
+  background: #164f40;
 }
 .plan {
   font-size: 13px;
@@ -1282,7 +1281,7 @@ kbd {
     margin-left: 6px;
   }
   .scroll {
-    padding: 0 17px;
+    --gutter: 17px;
   }
   .arrMain {
     min-height: 68px;
@@ -1373,7 +1372,7 @@ kbd {
     width: 100%;
     position: fixed;
     inset: auto 0 0;
-    background: white;
+    background: var(--paper);
     box-shadow: 0 -1px 4px #132f540e;
     gap: 0;
     justify-content: space-around;
@@ -1391,7 +1390,9 @@ kbd {
     height: 20px;
   }
   nav button.current:after {
-    display: none;
+    inset: 0 auto auto;
+    width: 30px;
+    border-radius: 0 0 3px 3px;
   }
   /* Fixed like the bottom bar: some browsers size the two viewports differently and left a gap. */
   .stage {
@@ -1406,8 +1407,8 @@ kbd {
     inset: 11px 61px auto 12px;
     height: 43px;
     gap: 10px;
-    padding: 0 13px;
-    border-radius: 13px;
+    padding: 0 15px;
+    border-radius: 23px;
   }
   .search input,
   .picker input {
@@ -1443,7 +1444,7 @@ kbd {
   .handle i {
     width: 40px;
     height: 4px;
-    background: #d7dce4;
+    background: #c7cebc;
     border-radius: 9px;
   }
   .station {
@@ -1679,9 +1680,9 @@ kbd {
 /* Journey detail */
 .stopTrack {
   --row: 46px;
-  --rail: #d3dbe6;
+  --rail: #c7cebc;
   --start: #008861;
-  --finish: #d83d54;
+  --finish: #c45727;
 }
 .rideEnds {
   display: grid;
@@ -1689,8 +1690,8 @@ kbd {
   width: 100%;
   margin: 12px 0 16px;
   padding: 12px 13px;
-  background: #f7f9fc;
-  border: 1px solid #e6ebf2;
+  background: var(--sand);
+  border: 1px solid var(--border);
   border-radius: 12px;
   gap: 8px 12px;
   color: var(--ink);
@@ -1715,18 +1716,18 @@ kbd {
 }
 .busInfo strong svg {
   color: #fff;
-  background: #205df5;
+  background: var(--accent);
   border-radius: 50%;
   padding: 4px;
-  box-shadow: 0 0 0 4px #205df51a;
+  box-shadow: 0 0 0 4px #174b3e22;
   animation: liveRing 1.8s ease-out infinite;
 }
 @keyframes liveRing {
   from {
-    box-shadow: 0 0 0 0 #205df560;
+    box-shadow: 0 0 0 0 #d84a1860;
   }
   to {
-    box-shadow: 0 0 0 7px #205df500;
+    box-shadow: 0 0 0 7px #d84a1800;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1742,11 +1743,11 @@ kbd {
 .rideEnds svg {
   grid-column: 2;
   grid-row: 1/3;
-  color: #526984;
+  color: var(--muted);
 }
 .rideEnds i,
 .timeline i {
-  background: #fff;
+  background: var(--paper);
   border: 2px solid var(--rail);
   border-radius: 50%;
   width: 11px;
@@ -1766,7 +1767,7 @@ kbd {
 .rideEnds .endDot,
 .timeline.alighting i {
   border-color: var(--finish);
-  box-shadow: 0 0 0 3px #fbe0e6;
+  box-shadow: 0 0 0 3px #f9e6d9;
 }
 .trackTitle {
   display: flex;
@@ -1775,7 +1776,7 @@ kbd {
   margin: 9px 0;
 }
 .trackTitle button {
-  color: var(--blue);
+  color: var(--accent);
   font-size: 13px;
   font-weight: 650;
   padding: 6px 0;
@@ -1799,7 +1800,7 @@ kbd {
   width: 100%;
   justify-content: flex-start;
   gap: 9px;
-  color: #8590a1;
+  color: var(--muted);
   text-align: left;
   padding: 0 6px 0 13.5px;
   font-weight: 550;
@@ -1830,13 +1831,13 @@ kbd {
 .timeline.approaching {
   font-weight: 800;
   font-size: 15px;
-  color: #172841;
+  color: var(--ink);
 }
 .timeline.boarding {
   background: #ddf7ee99;
 }
 .timeline.alighting {
-  background: #ffedf1ac;
+  background: #f9e6d9;
 }
 .timeline.boarding b {
   background: var(--start);
@@ -1845,23 +1846,23 @@ kbd {
   background: var(--finish);
 }
 .timeline.approaching .stopName {
-  color: #1555d9;
+  color: var(--accent);
 }
 .timeline.approaching .nextTag {
-  background: #e2edff;
-  color: #154cb7;
+  background: var(--soft);
+  color: var(--accent);
 }
 .timeline.approaching:not(.boarding, .alighting) i {
-  border-color: #205df5;
+  border-color: var(--accent);
 }
 .trackGap {
   padding-left: 11.5px;
-  color: #78869b;
+  color: var(--muted);
   font-size: 12px;
   gap: 12px;
 }
 .trackGap svg {
-  background: white;
+  background: var(--paper);
   border-radius: 50%;
 }
 .movingBus {
@@ -1872,7 +1873,7 @@ kbd {
   box-shadow: 0 2px 6px #123b9f4f;
   display: grid;
   place-items: center;
-  background: var(--blue);
+  background: var(--accent);
   width: 29px;
   height: 29px;
   color: white;
@@ -1889,7 +1890,7 @@ kbd {
   content: "";
   inset: -1px;
   border-radius: inherit;
-  border: 3px solid #3577ff;
+  border: 3px solid #df501e;
   animation: locationPulse 1.8s ease-out infinite;
   pointer-events: none;
 }
@@ -1922,7 +1923,7 @@ kbd {
   z-index: 1;
 }
 .routePin.finish {
-  color: #d83d54 !important;
+  color: #c45727 !important;
 }
 .routePin span {
   position: absolute;
@@ -1938,7 +1939,7 @@ kbd {
   font-weight: 750;
 }
 .routePin.finish span {
-  background: #d83d54;
+  background: #c45727;
 }
 .routePin.below span {
   top: 15px;
@@ -1987,5 +1988,563 @@ kbd {
   }
   .movingBus {
     transition: none;
+  }
+}
+
+/* The illustrated header shares the card's width, including its scroll gutters. */
+.card:has(.journeys, .planner) {
+  background: var(--sand);
+}
+.scroll:has(.journeys, .planner) {
+  container-type: inline-size;
+}
+.journeys,
+[data-mode="plan"] .planner:not(.editing) {
+  padding-top: 0;
+}
+.journeyBar,
+.planSky {
+  position: relative;
+  margin: 0 calc(-1 * var(--gutter)) -25px;
+  aspect-ratio: 368 / 215;
+  max-height: 250px;
+  min-height: 156px;
+  background: #104f41 url(/reggio.svg) center bottom / cover no-repeat;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px var(--gutter);
+}
+.cityTitle small {
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--ink);
+}
+.cityTitle h2 {
+  font-size: clamp(21px, 7.6cqw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1.15;
+  margin-top: 3px;
+  max-width: 70cqw;
+}
+.journeyBar .icon,
+.ticketTools .icon,
+.journeyTitle .icon {
+  border: 1px solid #113e3524;
+  width: 35px;
+  height: 35px;
+  background: #fffdf6ac;
+  color: var(--ink);
+}
+.journeyBar .icon:hover,
+.ticketTools .icon:hover,
+.journeyTitle .icon:hover {
+  background: var(--soft);
+}
+.journey,
+.firstTrip,
+.planTicket,
+.plan {
+  position: relative;
+  background: var(--paper);
+  border-radius: 19px;
+  box-shadow: 0 2px 6px #5447390a;
+}
+.journeyBar + .journey {
+  margin-top: 0;
+}
+.journeys:has(.expanded) .journeyBar {
+  aspect-ratio: auto;
+  background: none;
+  min-height: auto;
+  margin-bottom: 0;
+  padding: 12px var(--gutter) 0;
+}
+.journeys:has(.expanded) .cityTitle small {
+  display: none;
+}
+.journeys:has(.expanded) h2 {
+  font-size: 21px;
+}
+.firstTrip {
+  padding: 24px 20px;
+  margin-top: 0;
+  text-align: left;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.firstTrip .presets {
+  border-top: 1.5px dashed #c9cbbf;
+  padding-top: 20px;
+  flex-wrap: wrap;
+}
+.firstTrip .presets button {
+  flex: 1;
+  padding: 13px 10px;
+  white-space: nowrap;
+}
+.firstTrip .presets button:first-child {
+  color: var(--paper);
+  background: var(--accent);
+}
+.journeyTitle > i {
+  background: none;
+  width: 24px;
+}
+.journeyTitle .icon {
+  width: 32px;
+  height: 32px;
+}
+.journey:not(.expanded, .ticket) .legDetails {
+  display: none;
+}
+.ticket {
+  padding: 15px 17px 17px;
+}
+.ticket:has(.ticketTools) .journeyTitle > small {
+  display: none;
+}
+.ticket:has(.ticketTools) .journeyTitle > b {
+  font-size: 17px;
+  margin-right: 105px;
+  grid-row: 1/3;
+}
+.ticketTools {
+  position: absolute;
+  top: 15px;
+  right: 57px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ticketTools small {
+  font-weight: 650;
+  font-size: 12px;
+}
+.ticketTools small:has(.lucide-radio) {
+  color: #097449;
+}
+.ticketTools .armed,
+.ticketTools .armed:hover {
+  color: white;
+  background: var(--accent);
+}
+.ticket .tripSummary {
+  padding: 8px 0 0;
+  gap: 0;
+  display: block;
+  text-align: left;
+}
+.ticketHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 84px;
+  padding-bottom: 10px;
+}
+.ticket .eta {
+  margin-left: 0;
+  flex-wrap: wrap;
+  column-gap: 7px;
+  row-gap: 0;
+  color: var(--ink);
+  font-weight: 700;
+  max-width: 65%;
+  white-space: normal;
+}
+.ticket .eta b {
+  font-size: clamp(42px, 18cqw, 65px);
+  letter-spacing: -3px;
+  color: var(--orange);
+  line-height: 1.18;
+}
+.ticket .eta .later {
+  font-size: clamp(24px, 8cqw, 33px);
+  letter-spacing: -1px;
+}
+.ticket .eta .due {
+  font-size: clamp(20px, 7cqw, 26px);
+  letter-spacing: 0;
+}
+.ticketLine {
+  text-align: right;
+  min-width: 0;
+  flex: 1;
+  max-width: 47%;
+}
+.ticketLine > span {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.ticketLine .badge {
+  font-size: 18px;
+  height: 31px;
+  min-width: 36px;
+}
+.ticketLine small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 4px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.ticketStops {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 8px;
+  align-items: baseline;
+  margin: 0 -17px;
+  padding: 17px 17px 12px 40px;
+  border-top: 1.5px dashed #c9cbbf;
+  font-size: 17px;
+  font-weight: 800;
+}
+.ticketStops:before,
+.ticketStops:after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: -1px;
+  background: var(--sand);
+  width: 10px;
+  height: 18px;
+  border-radius: 0 12px 12px 0;
+}
+.ticketStops:after {
+  left: auto;
+  right: -1px;
+  transform: rotate(180deg);
+}
+.ticketStops .place {
+  position: relative;
+  overflow-wrap: anywhere;
+  align-self: stretch;
+}
+.ticketStops .place:before,
+.picker label:before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 6px;
+  border-radius: 50%;
+  border: 3px solid #168264;
+  width: 6px;
+  height: 6px;
+  box-sizing: content-box;
+  background: var(--paper);
+}
+.ticketStops .place:first-child:after {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 18px;
+  height: calc(100% + 24px);
+  width: 2px;
+  background: #b9c9b9;
+}
+.ticketStops .end:before,
+.picker:last-child label:before {
+  border-radius: 3px;
+  border-color: var(--orange);
+}
+.ticketStops > small {
+  grid-column: 1/-1;
+  margin: 2px 0 13px;
+}
+.ticketStops strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ticketStops strong small {
+  display: block;
+  font-size: 11px;
+}
+.ticket .tripStatus {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-bottom: 12px;
+}
+.ticket .nextTimes {
+  flex-wrap: wrap;
+}
+.ticket .nextTimes b {
+  font-size: 14px;
+}
+.ticket .tripGPS,
+.followBus b {
+  display: flex;
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 13px;
+  min-height: 45px;
+  padding: 10px 15px;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.ticket .tripGPS:hover,
+.followBus:hover b,
+.primary:hover {
+  background: #0b3e32;
+}
+.ticket .tripGPS small {
+  opacity: 0.9;
+}
+.followBus {
+  flex-direction: column;
+  justify-content: stretch;
+  align-items: stretch;
+}
+.followBus span {
+  text-align: left;
+}
+.followBus b {
+  align-items: center;
+  justify-content: center;
+}
+.busInfo {
+  background: transparent;
+  padding: 12px 0;
+  border-block: 1.5px dashed #c9cbbf;
+  border-radius: 0;
+}
+.movingBus,
+.legLocation svg {
+  background: var(--orange);
+}
+.mapButton {
+  border-radius: 50%;
+}
+.pinText {
+  background: var(--accent);
+  color: var(--paper);
+  border: 2px solid var(--paper);
+  border-radius: 13px;
+}
+.pin:before {
+  background: var(--orange);
+}
+.platforms {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+  padding: 7px 0 11px;
+  scrollbar-width: thin;
+  border-bottom: 1px dashed #c9cbbf;
+}
+.platforms button {
+  border-radius: 18px;
+  background: var(--sand);
+  font-weight: 700;
+  font-size: 12px;
+  min-height: 33px;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+.platforms button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+.arrMain small {
+  flex-wrap: wrap;
+  gap: 3px 5px;
+}
+.arrival:not(.arrival ~ .arrival) .eta b {
+  color: var(--orange);
+}
+.stationSymbol {
+  background: var(--accent);
+  color: var(--paper);
+}
+.planSky {
+  background-image: url(/mediopadana.svg);
+  aspect-ratio: 368/175;
+  min-height: 125px;
+  max-height: 190px;
+}
+.planTicket {
+  padding: 14px 16px;
+}
+.planner fieldset {
+  margin: 0;
+  padding-right: 40px;
+}
+.picker label {
+  margin: 0;
+  position: relative;
+  border: 0;
+  padding: 11px 0 11px 21px;
+  gap: 8px;
+  font-size: 12px;
+}
+.picker label:before {
+  left: 0;
+  top: calc(50% - 6px);
+}
+.picker:first-child label:after {
+  content: "";
+  position: absolute;
+  background: #b9c9b9;
+  top: calc(50% + 6px);
+  left: 5px;
+  height: calc(100% - 12px);
+  width: 2px;
+}
+.picker input {
+  font-size: 16px;
+}
+.picker .pop {
+  width: calc(100% + 40px);
+  max-height: min(230px, 32dvh);
+}
+.swap {
+  right: 0;
+  background: var(--soft);
+  box-shadow: none;
+  width: 38px;
+  height: 38px;
+}
+.planPrefs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  margin-top: 9px;
+  gap: 8px;
+  font-size: 12px;
+  border-top: 1.5px dashed #c9cbbf;
+}
+.planPrefs label {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  gap: 3px;
+  accent-color: var(--accent);
+}
+.planner .primary {
+  border-radius: 14px;
+  font-size: 15px;
+}
+.plan {
+  padding: 15px 16px 3px;
+  margin-top: 10px;
+}
+.plan strong {
+  font-size: 19px;
+  white-space: nowrap;
+  display: inline-block;
+}
+.plan:not(.plan ~ .plan) strong,
+.listItem .transferWait {
+  color: var(--orange);
+}
+.plan .listItem + .listItem {
+  border-top: 1px dashed #c9cbbf;
+}
+@container (max-width:285px) {
+  .ticketHead {
+    flex-wrap: wrap;
+  }
+  .ticket .eta {
+    max-width: 100%;
+  }
+  .ticketLine {
+    min-width: 65px;
+  }
+  .ticketStops {
+    font-size: 15px;
+  }
+  .cityTitle h2 {
+    max-width: 66cqw;
+  }
+}
+@media (max-width: 760px) {
+  .half[data-mode="map"] {
+    --sheet: 51%;
+  }
+
+  .scroll {
+    --gutter: 16px;
+  }
+  .card {
+    border-radius: 23px 23px 0 0;
+  }
+  .results:has(.stopTrack) .busInfo {
+    padding: 10px 0;
+  }
+}
+@media (min-width: 480px) and (max-width: 760px) {
+  .journeys,
+  .planner {
+    max-width: 460px;
+    margin: auto;
+  }
+  .journeyBar,
+  .planSky {
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 18px;
+    margin-top: 14px;
+    overflow: hidden;
+  }
+}
+.journeyTitle:has(.featureTrip) {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  column-gap: 5px;
+}
+.journeyTitle:has(.featureTrip) .icon {
+  grid-column: 4;
+}
+.featureTrip {
+  grid-area: 1/3/3/4;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--accent);
+}
+.lineTitle .icon {
+  margin-left: auto;
+  border: 1px solid var(--border);
+}
+.rideETA {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+.rideETA small {
+  margin-top: 4px;
+  display: block;
+}
+.rideETA > b {
+  color: var(--orange);
+  font-size: 19px;
+  flex-shrink: 0;
+  max-width: 45%;
+  text-align: right;
+}
+@container (max-width:300px) {
+  .journeyTitle:has(.featureTrip) > small {
+    grid-area: 3/1/4/-1;
+    margin-top: 6px;
+  }
+  .ticketTools small {
+    display: none;
+  }
+  .ticket:has(.ticketTools) .journeyTitle > b {
+    margin-right: 42px;
   }
 }

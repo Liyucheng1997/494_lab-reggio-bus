@@ -37,25 +37,25 @@ export type GTFS = {
 };
 type Row = Record<string, string>;
 const palette: Record<string, string> = {
-  "1": "#ed4256",
-  "2": "#2463ef",
-  "3": "#ba6130",
-  "4": "#8c50db",
-  "5": "#099f73",
-  "6": "#ed9a0a",
-  "7": "#f07822",
-  "8": "#e34291",
-  "9": "#059ed0",
+  "1": "#ae4638",
+  "2": "#115445",
+  "3": "#a64f29",
+  "4": "#746182",
+  "5": "#517648",
+  "6": "#976623",
+  "7": "#b54a18",
+  "8": "#a34361",
+  "9": "#256e7c",
   "10": "#627639",
-  "11": "#526489",
-  "12": "#008c92",
-  "13": "#52a430",
-  "14": "#244783",
-  E: "#7554cd",
-  E1: "#7554cd",
-  E2: "#7554cd",
-  G: "#d18a05",
-  M: "#126abe",
+  "11": "#52665b",
+  "12": "#117779",
+  "13": "#57792e",
+  "14": "#3e5a67",
+  E: "#704d77",
+  E1: "#704d77",
+  E2: "#704d77",
+  G: "#89621d",
+  M: "#3f6767",
 };
 function title(str: string) {
   return str
@@ -91,7 +91,7 @@ export function decodeGTFS(data: Uint8Array): GTFS {
           palette[no] ||
           (/^([A-F0-9]{6})$/i.test(r.route_color)
             ? "#" + r.route_color
-            : "#324676"),
+            : "#44594e"),
       };
     });
   const groups = new Map<string, Stop>(),

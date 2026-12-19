@@ -220,7 +220,7 @@ export default function TransitMap({
       ),
     );
     const stops = new Set(detail?.stops.map((s) => s.id));
-    const traces = layers.traces ? paths : [];
+    const traces = layers.traces && !(track?.personal && !detail) ? paths : [];
     const routeSource = map.getSource("lines") as GeoJSONSource;
     routeSource.setData({
       type: "FeatureCollection",
@@ -229,9 +229,10 @@ export default function TransitMap({
         .map<GeoJSON.Feature<GeoJSON.LineString>>((p) => ({
           type: "Feature",
           properties: {
+            directed: !!detail && !track?.personal,
             color:
               track?.personal || favorites
-                ? "#aeb6c4"
+                ? "#c3c4b5"
                 : lines.get(p.line)?.color,
           },
           geometry: { type: "LineString", coordinates: p.points },
@@ -242,7 +243,7 @@ export default function TransitMap({
                 .filter((path) => path.length > 1)
                 .map<GeoJSON.Feature<GeoJSON.LineString>>((path) => ({
                   type: "Feature",
-                  properties: { color: "#2867f5" },
+                  properties: { color: "#115445", directed: true },
                   geometry: { type: "LineString", coordinates: path },
                 }))
             : [],
@@ -263,12 +264,14 @@ export default function TransitMap({
                 type: "Feature" as const,
                 properties: {
                   id: s.id,
+                  name: s.name,
+                  onRoute: !!detail,
                   color:
-                    track || favorites
-                      ? "#a7b1c0"
+                    (track?.personal && !detail) || favorites
+                      ? "#a3aa96"
                       : layers.traces && line
                         ? lines.get(line)?.color
-                        : "#74859c",
+                        : "#778675",
                 },
                 geometry: { type: "Point" as const, coordinates: s.point },
               },
@@ -434,10 +437,10 @@ export default function TransitMap({
               if (muted && compact && (track?.personal || highlights.size))
                 return null;
               const color = muted
-                ? "#939dab"
-                : b.id === selected
-                  ? "#1657ed"
-                  : l?.color || "#455673";
+                ? "#909989"
+                : b.id === selected || highlights.has(b.id)
+                  ? "#d74a18"
+                  : l?.color || "#455a4f";
               const halfWidth = (compact ? 21 : 24) + (number.length - 1) * 4;
               const halfHeight = compact ? 13.5 : 15;
               // Keep the label horizontal. Position the pointer just outside the rounded badge.

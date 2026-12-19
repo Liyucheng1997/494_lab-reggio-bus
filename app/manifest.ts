@@ -5,8 +5,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Reggio Bus",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#ffffff",
+    background_color: "#fffdf6",
+    theme_color: "#fffdf6",
     icons: [192, 512].map((size) => ({
       src: "/bus-" + size + ".png",
       sizes: size + "x" + size,

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
   Map as MapIcon,
+  Navigation,
   Route,
   Star,
   Globe2,
@@ -104,6 +105,7 @@ export default function Page() {
     }>(),
     [vehicle, setVehicle] = useState("");
   const [query, setQuery] = useState(""),
+    [platform, setPlatform] = useState(""),
     [filter, setFilter] = useState(""),
     [limit, setLimit] = useState(8),
     [open, setOpen] = useState(""),
@@ -138,6 +140,24 @@ export default function Page() {
     () => (detail ? trackFor(detail, ride) : undefined),
     [detail, ride],
   );
+  // Re-read the current prediction, never count down a snapshot from a previous search.
+  const boarding =
+    ride && live && now - live.now < 180
+      ? [
+          ...(live.stop === ride.from ? live.arrivals : []),
+          ...(live.journeys ?? []).flatMap((j) =>
+            j.options.flat().filter((l) => l.from === ride.from),
+          ),
+        ].find(
+          (a) =>
+            a.trip === lineReq.trip &&
+            a.line === lineReq.line &&
+            a.seq === ride.seq &&
+            a.date === ride.date &&
+            predicted(a) >= now &&
+            (a.delay == null || predict),
+        )
+      : undefined;
   const selectedJourney =
     mode === "saved" && !query.trim()
       ? journeys.find((j) => j.id === expandedJourney)
@@ -195,7 +215,10 @@ export default function Page() {
               : { ...a, time: predicted(a) - a.delay, delay: null, margin: 0 },
           )
           .filter(
-            (a) => predicted(a) >= now - 20 && (!filter || a.line === filter),
+            (a) =>
+              predicted(a) >= now - 20 &&
+              (!filter || a.line === filter) &&
+              (!platform || a.platform === platform),
           )
           .sort((a, b) => a.time - b.time)
       : [];
@@ -477,6 +500,7 @@ export default function Page() {
     setVehicle("");
     setQuery("");
     setFilter("");
+    setPlatform("");
     setOpen("");
     setLimit(8);
     setSheet(next === "map" ? "half" : "full");
@@ -554,7 +578,7 @@ export default function Page() {
       { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 },
     );
   }
-  function alarm(a: Arrival) {
+  function alarm(a: Arrival, stop = id) {
     if (reminder?.key === keyOf(a)) {
       setReminder(undefined);
       return;
@@ -562,8 +586,9 @@ export default function Page() {
     setReminder({
       key: keyOf(a),
       time: a.time,
-      stop: id,
-      title: lines.get(a.line)?.no + " · " + station?.name + " → " + a.to,
+      stop,
+      title:
+        lines.get(a.line)?.no + " · " + stops.get(stop)?.name + " → " + a.to,
     });
     if ("Notification" in window && Notification.permission === "default")
       Notification.requestPermission().catch(() => {});
@@ -605,17 +630,15 @@ export default function Page() {
       </button>
     );
   }
+  function departureTime(time: number) {
+    const day = (t: number) =>
+      new Date(t * 1000).toLocaleDateString("it", { timeZone: "Europe/Rome" });
+    return (day(time) !== day(now) ? w.today + " " : "") + clock(time);
+  }
   function arrivalRow(a: Arrival) {
     const left = Math.max(0, Math.ceil((a.time - now) / 60)),
       key = keyOf(a),
       active = key === open;
-    const tomorrow =
-      new Date(a.time * 1000).toLocaleDateString("it", {
-        timeZone: "Europe/Rome",
-      }) !==
-      new Date(now * 1000).toLocaleDateString("it", {
-        timeZone: "Europe/Rome",
-      });
     return (
       <div className={"arrival " + (active ? "active" : "")} key={key}>
         <button
@@ -627,7 +650,7 @@ export default function Page() {
           <span className="grow">
             <strong title={a.to}>{a.to}</strong>
             <small>
-              {clock(a.time)}
+              {clock(a.time)} <i /> {a.platform}
               <i /> <Delay delay={a.delay} w={w} />
               {reminder?.key === key && <BellRing size={14} />}
             </small>
@@ -641,10 +664,7 @@ export default function Page() {
             {left <= 1 ? (
               <b className="due">{w.due}</b>
             ) : left >= 60 ? (
-              <b className="later">
-                {tomorrow ? w.today + " " : ""}
-                {clock(a.time)}
-              </b>
+              <b className="later">{departureTime(a.time)}</b>
             ) : (
               <>
                 <b>{left}</b>
@@ -730,6 +750,7 @@ export default function Page() {
               value={filter}
               onChange={(e) => {
                 setFilter(e.target.value);
+                setOpen("");
                 setLimit(8);
               }}
             >
@@ -744,6 +765,23 @@ export default function Page() {
             </select>
           </label>
         </div>
+        {s.platforms.length > 1 && (
+          <div className="platforms" role="group" aria-label={w.platform}>
+            {["", ...s.platforms].map((code) => (
+              <button
+                key={code}
+                aria-pressed={code === platform}
+                onClick={() => {
+                  setPlatform(code);
+                  setOpen("");
+                  setLimit(8);
+                }}
+              >
+                {code || w.any}
+              </button>
+            ))}
+          </div>
+        )}
         {live?.stop === s.id && !live.covered && (
           <div className="warn">{w.expired}</div>
         )}
@@ -835,6 +873,8 @@ export default function Page() {
       return (
         <Journeys
           items={journeys}
+          onAlarm={(leg) => alarm(leg, leg.from)}
+          isArmed={(leg) => reminder?.key === keyOf(leg)}
           open={expandedJourney}
           onToggle={(key) => {
             setExpandedJourney(key);
@@ -896,10 +936,45 @@ export default function Page() {
             <>
               <div className="lineTitle">
                 <Badge line={lines.get(detail.line)} />
-                <b>{lines.get(detail.line)?.name}</b>
+                <b>{boarding?.to || lines.get(detail.line)?.name}</b>
+                {boarding && (
+                  <button
+                    className="icon"
+                    aria-label={
+                      reminder?.key === keyOf(boarding) ? w.cancel : w.alert
+                    }
+                    onClick={() => alarm(boarding, ride!.from)}
+                  >
+                    {reminder?.key === keyOf(boarding) ? (
+                      <BellRing size={18} />
+                    ) : (
+                      <Bell size={18} />
+                    )}
+                  </button>
+                )}
               </div>
               {(vehicle || ride) && (
                 <div className="busInfo">
+                  {boarding && (
+                    <div className="rideETA">
+                      <div>
+                        <b>{stops.get(ride!.from)?.name}</b>
+                        <small>
+                          {w.boarding} · {boarding.platform} ·{" "}
+                          {boarding.delay == null ? w.scheduled : w.live}
+                        </small>
+                      </div>
+                      <b>
+                        {Math.ceil((boarding.time - now) / 60) >= 60
+                          ? departureTime(boarding.time)
+                          : boarding.time - now <= 60
+                            ? w.startsSoon
+                            : Math.ceil((boarding.time - now) / 60) +
+                              " " +
+                              w.min}
+                      </b>
+                    </div>
+                  )}
                   {bus ? (
                     <>
                       <strong>
@@ -924,11 +999,17 @@ export default function Page() {
                           });
                           setSheet("half");
                         }}
+                        className="followBus"
                         title={w.show}
                       >
-                        {bus.stopped ? w.atStop : w.next} ·{" "}
-                        {stops.get(bus.next)?.name || "—"}
-                        <ChevronRight size={15} />
+                        <span>
+                          {bus.stopped ? w.atStop : w.next} ·{" "}
+                          {stops.get(bus.next)?.name || "—"}
+                        </span>
+                        <b>
+                          <Navigation size={15} />
+                          {w.followBus}
+                        </b>
                       </button>
                     </>
                   ) : (

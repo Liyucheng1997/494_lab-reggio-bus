@@ -1,6 +1,11 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   House,
+  Bell,
+  BellRing,
+  ArrowUpRight,
+  ArrowDownUp,
+  Map as MapIcon,
   BriefcaseBusiness,
   Bookmark,
   ChevronRight,
@@ -71,6 +76,8 @@ export default function Journeys({
   w,
   start,
   onEdit,
+  onAlarm,
+  isArmed,
   onRoute,
   error,
 }: {
@@ -85,10 +92,17 @@ export default function Journeys({
   buses: Bus[];
   w: Labels;
   start: string;
+  onAlarm: (leg: Plan[number]) => void;
+  isArmed: (leg: Plan[number]) => boolean;
   onEdit: (draft: Journey) => void;
   onRoute: (leg: Plan[number]) => void;
   error: boolean;
 }) {
+  const [selectedId, setSelectedId] = useState("");
+  const firstItem = items.find((j) => j.id === selectedId);
+  const ordered = firstItem
+    ? [firstItem, ...items.filter((j) => j !== firstItem)]
+    : items;
   const active = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     if (!open || !active.current) return;
@@ -133,7 +147,7 @@ export default function Journeys({
       </span>
     );
   }
-  function summary(j: Journey) {
+  function summary(j: Journey, featured: boolean) {
     if (!stops.has(j.from) || !stops.has(j.to))
       return <small>{w.invalidStops}</small>;
     const options = upcoming(live, j, now);
@@ -148,11 +162,56 @@ export default function Journeys({
       return <small>{w.offline}</small>;
     const p = options[0];
     if (!p) return <small>{live.covered ? w.noJourney : w.expired}</small>;
-    const first = p[0];
+    const first = p[0],
+      last = p.at(-1)!;
     const minutes = Math.ceil((first.time - now) / 60);
     const expanded = open === j.id;
+    const armed = isArmed(first);
+    const ticket = featured && !expanded;
+    const badges = p.map((l) => (
+      <Badge key={l.trip} line={lines.get(l.line)} />
+    ));
+    const countdown =
+      minutes <= 1 ? (
+        <b className="due">{w.startsSoon}</b>
+      ) : minutes < 60 ? (
+        <>
+          <b>{minutes}</b>
+          {ticket ? w.departIn : w.min}
+        </>
+      ) : (
+        <>
+          <b className="later">{Math.floor(minutes / 60)}</b>
+          {w.hour}
+          {minutes % 60 > 0 && (
+            <>
+              <b className="later">{minutes % 60}</b>
+              {w.min}
+            </>
+          )}
+        </>
+      );
+    const liveIcon =
+      first.delay != null ? <Radio size={15} /> : <Clock3 size={15} />;
     return (
       <>
+        {ticket && (
+          <div className="ticketTools">
+            <small>
+              {liveIcon}
+              {first.delay != null ? w.live : w.scheduled}
+            </small>
+            <button
+              className={"icon" + (armed ? " armed" : "")}
+              title={armed ? w.cancel : w.alert}
+              aria-label={armed ? w.cancel : w.alert}
+              aria-pressed={armed}
+              onClick={() => onAlarm(first)}
+            >
+              {armed ? <BellRing size={18} /> : <Bell size={18} />}
+            </button>
+          </div>
+        )}
         <button
           className="tripSummary"
           aria-expanded={expanded}
@@ -161,38 +220,45 @@ export default function Journeys({
           }
           onClick={() => onToggle(expanded ? "" : j.id)}
         >
-          {p.map((l) => (
-            <Badge key={l.trip} line={lines.get(l.line)} />
-          ))}
-          {times(p)}
-          {/* The countdown to boarding is what a commuter looks for first. */}
-          {minutes < 360 && (
-            <span className="eta">
-              {first.delay != null ? (
-                <Radio size={15} strokeWidth={2.25} />
-              ) : (
-                <Clock3 size={14} />
+          {ticket ? (
+            <>
+              <span className="ticketHead">
+                <span className="eta">{countdown}</span>
+                <span className="ticketLine">
+                  <span>{badges}</span>
+                  <small>
+                    {w.heading} {first.to}
+                  </small>
+                </span>
+              </span>
+              <span className="ticketStops">
+                <span className="place">{stops.get(j.from)?.name}</span>
+                <strong>
+                  {date(first.time) !== date(now) && <small>{w.today}</small>}
+                  {clock(first.time)}
+                </strong>
+                <small>
+                  {w.platform} {first.platform}
+                </small>
+                <span className="place end">{stops.get(j.to)?.name}</span>
+                <strong>
+                  {date(first.time) !== date(last.until) && <small>+1</small>}
+                  {clock(last.until)}
+                  {last.arrivalDelay == null && <small>{w.scheduled}</small>}
+                </strong>
+              </span>
+            </>
+          ) : (
+            <>
+              {badges}
+              {times(p)}
+              {minutes < 360 && (
+                <span className="eta">
+                  {liveIcon}
+                  {countdown}
+                </span>
               )}
-              {minutes <= 1 ? (
-                <b className="due">{w.startsSoon}</b>
-              ) : minutes < 60 ? (
-                <>
-                  <b>{minutes}</b>
-                  {w.min}
-                </>
-              ) : (
-                <>
-                  <b className="later">{Math.floor(minutes / 60)}</b>
-                  {w.hour}
-                  {minutes % 60 > 0 && (
-                    <>
-                      <b className="later">{minutes % 60}</b>
-                      {w.min}
-                    </>
-                  )}
-                </>
-              )}
-            </span>
+            </>
           )}
         </button>
         <small className="tripStatus">
@@ -225,7 +291,7 @@ export default function Journeys({
               ? part.segment.start - current + (bus.stopped ? 0 : 1)
               : null;
           return (
-            <div key={l.trip}>
+            <div key={l.trip} className="legDetails">
               {expanded && (
                 <div className="tripLeg">
                   <b>
@@ -267,19 +333,31 @@ export default function Journeys({
                 onClick={() => onRoute(l)}
                 title={w.details}
               >
-                <MapPin size={14} />
+                {ticket ? <MapIcon size={18} /> : <MapPin size={14} />}
                 {p.length > 1 && <b>{lines.get(l.line)?.no}</b>}
                 <span>
-                  {bus
-                    ? stop
-                      ? (bus.stopped ? w.atStop : w.next) + " · " + stop.name
-                      : w.bus + " #" + bus.id
-                    : w.noGPS}
+                  {ticket
+                    ? bus
+                      ? w.viewBus
+                      : w.details
+                    : bus
+                      ? stop
+                        ? (bus.stopped ? w.atStop : w.next) + " · " + stop.name
+                        : w.bus + " #" + bus.id
+                      : w.noGPS}
                 </span>
                 <small>
-                  {bus ? Math.max(0, now - bus.time) + " " + w.ago : w.details}
+                  {bus
+                    ? Math.max(0, now - bus.time) + " " + w.ago
+                    : ticket
+                      ? w.noGPS
+                      : w.details}
                 </small>
-                <ChevronRight size={14} />
+                {ticket ? (
+                  <ArrowUpRight size={17} />
+                ) : (
+                  <ChevronRight size={14} />
+                )}
               </button>
             </div>
           );
@@ -307,7 +385,10 @@ export default function Journeys({
   return (
     <section className="journeys">
       <div className="journeyBar">
-        <h2>{w.commutes}</h2>
+        <div className="cityTitle">
+          <small>REGGIO EMILIA</small>
+          <h2>{w.commutes}</h2>
+        </div>
         {items.length > 0 && items.length < MAX_JOURNEYS && (
           <button
             className="icon blue"
@@ -342,7 +423,8 @@ export default function Journeys({
           </div>
         </div>
       )}
-      {items.map((j) => {
+      {ordered.map((j, i) => {
+        const featured = i === 0 && !open;
         const Icon =
           j.name === w.goHome
             ? House
@@ -351,7 +433,10 @@ export default function Journeys({
               : Bookmark;
         return (
           <article
-            className={"journey" + (open === j.id ? " expanded" : "")}
+            className={
+              "journey" +
+              (open === j.id ? " expanded" : featured ? " ticket" : "")
+            }
             key={j.id}
             onClick={(event) => {
               if ((event.target as Element).closest("button")) return;
@@ -375,6 +460,19 @@ export default function Journeys({
                   {stops.get(j.to)?.name}
                 </span>
               </small>
+              {!featured && !open && (
+                <button
+                  className="featureTrip"
+                  title={w.showFirst}
+                  aria-label={w.showFirst + " · " + j.name}
+                  onClick={(e) => {
+                    e.currentTarget.closest(".scroll")?.scrollTo(0, 0);
+                    setSelectedId(j.id);
+                  }}
+                >
+                  <ArrowDownUp size={17} />
+                </button>
+              )}
               <button
                 className="icon"
                 title={w.editJourney}
@@ -384,7 +482,7 @@ export default function Journeys({
                 <Pencil size={15} />
               </button>
             </div>
-            {summary(j)}
+            {summary(j, featured)}
           </article>
         );
       })}

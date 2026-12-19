@@ -24,10 +24,10 @@ function street(
     layout: rounded,
     paint: {
       "line-color": casing
-        ? "#d8dcdf"
+        ? "#e0d8c6"
         : id === "motorway"
-          ? "#ffedbc"
-          : "#ffffff",
+          ? "#ffedc5"
+          : "#fffef9",
       "line-width": [
         "interpolate",
         ["exponential", 1.8],
@@ -56,8 +56,8 @@ const text = {
   "text-size": 12,
 } as const;
 const ink = {
-  "text-color": "#758092",
-  "text-halo-color": "#ffffff",
+  "text-color": "#716e5f",
+  "text-halo-color": "#fffef9",
   "text-halo-width": 1.5,
 };
 export function baseStyle(): StyleSpecification {
@@ -65,21 +65,21 @@ export function baseStyle(): StyleSpecification {
     {
       id: "base",
       type: "background",
-      paint: { "background-color": "#eff0eb" },
+      paint: { "background-color": "#f8f2e4" },
     },
     ...(
       [
         [
           "landuse",
-          "#eaecef",
+          "#f5efdf",
           ["residential", "commercial", "retail", "industrial"],
         ],
-        ["landuse", "#f6e8e8", ["hospital"]],
-        ["landuse", "#f3eee1", ["school", "university"]],
-        ["landcover", "#d4e9cc", ["grass", "wood", "forest", "meadow"]],
+        ["landuse", "#f8e6d9", ["hospital"]],
+        ["landuse", "#f7eacd", ["school", "university"]],
+        ["landcover", "#d7e3bb", ["grass", "wood", "forest", "meadow"]],
         [
           "landuse",
-          "#cce6c7",
+          "#c6d9ae",
           [
             "park",
             "grass",
@@ -104,14 +104,14 @@ export function baseStyle(): StyleSpecification {
       source: "tiles",
       "source-layer": "park",
       type: "fill",
-      paint: { "fill-color": "#c8e5c4", "fill-opacity": 0.85 },
+      paint: { "fill-color": "#bed5a5", "fill-opacity": 0.85 },
     },
     {
       id: "water",
       source: "tiles",
       "source-layer": "water",
       type: "fill",
-      paint: { "fill-color": "#aed9fc" },
+      paint: { "fill-color": "#abd3cc" },
     },
     {
       id: "river",
@@ -119,7 +119,7 @@ export function baseStyle(): StyleSpecification {
       "source-layer": "waterway",
       type: "line",
       paint: {
-        "line-color": "#aad4f6",
+        "line-color": "#abd3cc",
         "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1, 16, 6],
       },
     },
@@ -130,7 +130,7 @@ export function baseStyle(): StyleSpecification {
       type: "fill",
       minzoom: 13,
       paint: {
-        "fill-color": "#dcdfe3",
+        "fill-color": "#e8dbc1",
         "fill-opacity": ["interpolate", ["linear"], ["zoom"], 13, 0, 15, 0.85],
       },
     },
@@ -143,7 +143,7 @@ export function baseStyle(): StyleSpecification {
       "source-layer": "transportation",
       type: "line",
       filter: match("rail"),
-      paint: { "line-color": "#c0c5ce", "line-width": 2.5 },
+      paint: { "line-color": "#cfc9bd", "line-width": 2.5 },
     },
     {
       id: "track",
@@ -170,12 +170,12 @@ export function baseStyle(): StyleSpecification {
           10,
           i ? 2 : 3.5,
           14,
-          i ? 4.6 : 7,
+          i ? 5 : 8,
           17,
           i ? 6 : 9,
         ],
         "line-color": i ? ["get", "color"] : "#fff",
-        "line-opacity": i ? 0.83 : 0.94,
+        "line-opacity": i ? 0.94 : 0.97,
       },
     })),
     {
@@ -210,7 +210,7 @@ export function baseStyle(): StyleSpecification {
       type: "symbol",
       minzoom: 12,
       layout: { ...text, "text-size": 11, "text-max-width": 10 },
-      paint: { ...ink, "text-color": "#519567" },
+      paint: { ...ink, "text-color": "#537751" },
     },
     {
       id: "district",
@@ -225,7 +225,7 @@ export function baseStyle(): StyleSpecification {
         "text-letter-spacing": 0.09,
         "text-size": 12,
       },
-      paint: { ...ink, "text-color": "#6b7686" },
+      paint: { ...ink, "text-color": "#707866" },
     },
     {
       id: "city",
@@ -233,21 +233,59 @@ export function baseStyle(): StyleSpecification {
       "source-layer": "place",
       type: "symbol",
       filter: match("city"),
+      maxzoom: 12.85,
       layout: {
         ...text,
         "text-font": ["Noto Sans Bold"],
         "text-size": 21,
         "text-max-width": 16,
-        "text-allow-overlap": true,
+        "text-allow-overlap": false,
       },
-      paint: { ...ink, "text-color": "#37445b", "text-halo-width": 2.5 },
+      paint: { ...ink, "text-color": "#3b5449", "text-halo-width": 2.5 },
+    },
+    {
+      id: "trip-arrows",
+      type: "symbol",
+      source: "lines",
+      filter: ["==", "directed", true],
+      minzoom: 11,
+      layout: {
+        "symbol-placement": "line",
+        "symbol-spacing": 130,
+        "text-field": "›",
+        "text-font": ["Noto Sans Bold"],
+        "text-keep-upright": false,
+        "text-size": 17,
+        "text-offset": [0, -0.06],
+      },
+      paint: {
+        "text-color": "#fffdf6",
+        "text-halo-color": "#115445",
+        "text-halo-width": 0.65,
+      },
+    },
+    {
+      id: "stop-labels",
+      type: "symbol",
+      source: "stations",
+      minzoom: 12,
+      filter: ["==", "onRoute", true],
+      layout: {
+        ...text,
+        "text-size": 11,
+        "text-variable-anchor": ["top", "bottom", "left", "right"],
+        "text-radial-offset": 0.85,
+        "text-max-width": 13,
+        "text-padding": 6,
+      },
+      paint: { ...ink, "text-color": "#214e3f", "text-halo-width": 2 },
     },
     {
       id: "stops",
       type: "circle",
       source: "stations",
       paint: {
-        "circle-color": "#ffffff",
+        "circle-color": "#fffef9",
         "circle-stroke-color": ["get", "color"],
         "circle-stroke-width": [
           "interpolate",

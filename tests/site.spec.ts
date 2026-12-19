@@ -357,3 +357,85 @@ test("page size control rescales a zoomed-in phone and remembers the choice", as
   await expect.poll(width).toBe(236);
   await context.close();
 });
+test("ticket shortcut, platform filter and direct journeys", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "journeys",
+      JSON.stringify([
+        { id: "a", name: "上班", from: "RE310124", to: "RE310240" },
+        { id: "b", name: "回家", from: "RE310240", to: "RE310124" },
+      ]),
+    ),
+  );
+  const now = Math.floor(Date.now() / 1000);
+  const leg = {
+    line: "RE02",
+    from: "RE310124",
+    end: "RE310240",
+    time: now + 360,
+    until: now + 1320,
+    trip: "sample",
+    date: "20261216",
+    to: "Corte Tegge",
+    platform: "RE320128",
+    delay: 60,
+    arrivalDelay: 60,
+    seq: 1,
+    endSeq: 9,
+  };
+  const other = { ...leg, trip: "other", platform: "RE310124", to: "Rubiera" };
+  await page.route("**/api/live?*", (route) =>
+    route.fulfill({
+      json: {
+        gps: now,
+        predictions: now,
+        now,
+        covered: true,
+        stop: leg.from,
+        buses: [],
+        arrivals: [leg, other],
+        journeys: [
+          { from: leg.from, to: leg.end, options: [[leg]] },
+          { from: leg.end, to: leg.from, options: [] },
+        ],
+      },
+    }),
+  );
+  await page.route("**/api/plan?*", (route) =>
+    route.fulfill({
+      json: [
+        [leg],
+        [
+          { ...leg, line: "RE03", trip: "first", until: now + 600 },
+          { ...leg, time: now + 900 },
+        ],
+      ],
+    }),
+  );
+  await page.goto("/");
+  await expect(page.locator(".ticketStops")).toContainText("RE320128");
+  await page.context().grantPermissions(["notifications"]);
+  const bell = page.locator(".ticketTools button");
+  await bell.click();
+  await expect(bell).toHaveAttribute("aria-pressed", "true");
+  await bell.click();
+  await expect(bell).toHaveAttribute("aria-pressed", "false");
+  await page.locator(".featureTrip").click();
+  await expect(page.locator(".ticket")).toContainText("回家");
+  await page.locator("nav button").nth(1).click();
+  await expect(page.locator(".arrival")).toHaveCount(2);
+  await page.getByRole("button", { name: "RE320128", exact: true }).click();
+  await expect(page.locator(".arrival")).toHaveCount(1);
+  await expect(page.locator(".arrival")).toContainText("Corte Tegge");
+  await page.locator("nav button").nth(3).click();
+  await page.locator(".picker input").last().fill("Latterie");
+  await page.locator(".picker .pop button").first().click();
+  await page.locator(".primary").click();
+  await expect(page.locator(".plan")).toHaveCount(2);
+  await expect(page.locator(".transferWait")).toContainText("5 分钟");
+  await page.getByLabel("仅直达").check();
+  await expect(page.locator(".plan")).toHaveCount(1);
+});
