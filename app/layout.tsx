@@ -4,7 +4,14 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import "./styles.css";
 import { sizeScript } from "@/lib/scale";
 export const metadata: Metadata = {
-  icons: { icon: "/icon.svg", apple: "/bus-180.png" },
+  icons: {
+    icon: { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+    apple: {
+      url: "/bus-180.png?v=bridge",
+      sizes: "180x180",
+      type: "image/png",
+    },
+  },
   title: "Reggio Bus Live · 雷焦实时公交",
   description: "Reggio Emilia · SETA live bus map and departures",
   appleWebApp: { capable: true, title: "Reggio Bus" },

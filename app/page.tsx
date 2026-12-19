@@ -470,7 +470,7 @@ export default function Page() {
       setToast(message);
       if ("Notification" in window && Notification.permission === "granted")
         try {
-          new Notification(message, { icon: "/icon.svg" });
+          new Notification(message, { icon: "/bus-192.png?v=bridge" });
         } catch {}
     } else if (time !== reminder.time) setReminder({ ...reminder, time });
   }, [reminder, live, now, w]);
@@ -1063,7 +1063,7 @@ export default function Page() {
     <main className={sheet} data-mode={q ? "search" : mode}>
       <header>
         <button className="logo" onClick={home}>
-          <img src="/icon.svg" width="40" height="40" alt="" />
+          <img src="/icon.svg?v=bridge" width="40" height="40" alt="" />
           <span>
             Reggio Bus <em>Live</em>
           </span>

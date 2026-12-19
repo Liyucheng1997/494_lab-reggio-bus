@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" role="img" aria-labelledby="mark">
+  <title id="mark">Reggio Bus Live</title>
+  <rect width="16" height="16" rx="4" fill="#104F41"/>
+  <circle cx="10.6" cy="4.3" r="2.7" fill="#FF703B"/>
+  <path d="M1 8Q7 -4.7 14 8" stroke="#104F41" fill="#104F41"/>
+  <path d="M1.5 8Q7.3 -2.6 13 7.5L14.5 11Q14.8 12 13.8 12H2.2Q1.5 12 1.5 11.3Z" fill="#FFF6DD"/>
+  <path d="M3.3 7Q7.4 1 11.2 7ZM2.5 8H5V10H2.5ZM6 8H8V10H6ZM9 8H12L13 10H9Z" fill="#104F41"/>
+  <path d="M6 4L5.5 7.5M8.5 4L9 7.5" stroke="#FFF6DD"/>
+  <g stroke="#104F41" stroke-width=".65" fill="#FFF6DD">
+    <circle cx="4.5" cy="12.25" r="1.5"/>
+    <circle cx="11.25" cy="12.25" r="1.5"/>
+  </g>
+</svg>
