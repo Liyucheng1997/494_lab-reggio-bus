@@ -1,0 +1,27 @@
+<UserControl x:Class="ReggioBus.StopPicker" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Margin="0,10,0,0" IsEnabled="False">
+  <DockPanel>
+    <TextBlock x:Name="Caption" Width="62" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+    <Grid>
+      <Border Background="{DynamicResource Fill}" CornerRadius="10">
+        <TextBox x:Name="Input" Background="Transparent" BorderThickness="0" Padding="8,7" Foreground="{DynamicResource Ink}"
+                 CaretBrush="{DynamicResource Ink}" TextChanged="Typed" PreviewKeyDown="Keys"/>
+      </Border>
+      <Popup x:Name="Matches" PlacementTarget="{Binding ElementName=Input}" StaysOpen="False" AllowsTransparency="True" VerticalOffset="4">
+        <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Rule}" BorderThickness="1" CornerRadius="10" Padding="4">
+          <ListBox x:Name="List" Width="320" MaxHeight="260" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Ink}"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="Picked">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Margin="4,3">
+                  <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                  <TextBlock Text="{Binding Codes}" FontSize="11" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Border>
+      </Popup>
+    </Grid>
+  </DockPanel>
+</UserControl>
