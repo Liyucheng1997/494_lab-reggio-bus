@@ -68,6 +68,14 @@ bash deploy/deploy.sh
 - 手动退回上一版：把 `current` 软链接指回 `releases` 里的旧目录，再 `sudo systemctl restart app-bus`。
 - 改了 [deploy/nginx.conf](./deploy/nginx.conf) 不会自动覆盖服务器上已有的站点配置（里面有 certbot 写入的证书段），需要手动同步。
 
+## 手机桌面小组件
+
+`/api/widget` 把上下班的下一班车画成一张 PNG 卡片（线路、发车和到达时间、车辆还有几站、后面三班），供 KWGT 等安卓小组件应用显示。13:00 前显示上班（Stazione FS → Latterie Riunite，2 路和 8 路），之后显示下班，加 `?way=work` 或 `?way=home` 可固定方向。线路和站点在 [lib/commute.ts](./lib/commute.ts) 里修改。
+
+在 KWGT 里添加一个图片元素，把 Bitmap 切换为公式，填 `https://bus.liyucheng.me/api/widget?t=$df(yyyyMMddHHmm)$`。末尾的时间让它每次都重新加载。刷新频率由 KWGT 和手机系统决定，卡片右上角有更新时间。
+
+车辆上报了班次时按班次匹配。没有班次时，根据它在两站之间的位置、上一次停靠站和时刻表推断，拿不准就显示「暂无车辆位置」。[fonts.ts](./app/api/widget/fonts.ts) 里的中文字体（Noto Sans SC，SIL OFL）只含卡片用到的字，改文案时要重新裁剪。
+
 ## 数据流和边界
 
 - [BusOne · SETA Reggio Emilia](https://proxy.busone.app/seta-re/) 提供从意大利 [NAP / CCISS](https://www.cciss.it/) 公共时刻数据转换的 GTFS，及真实 GPS 与 BusOne 估算的 TripUpdates。车辆位置与预测更新频率不同，无法保证每辆车都有定位或每个班次都有预测。可在 [SETA](https://www.setaweb.it/) 核对临时变更。
