@@ -6,7 +6,7 @@
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <Product>雷焦公交小组件</Product>
     <ApplicationIcon>bus.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>

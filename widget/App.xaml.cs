@@ -24,6 +24,7 @@ public partial class App : Application
         guard.Tick += (_, _) => { if (widget is not { Alive: true }) Open(); else widget.Watch(); };
         guard.Start();
         Open();
+        if (first && !e.Args.Contains("--settings")) AutoStart.Migrate();
     }
 
     void Open()

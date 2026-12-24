@@ -1,7 +1,6 @@
 using System.IO;
 using System.Text.Encodings.Web;
 using System.Text.Json;
-using Microsoft.Win32;
 
 namespace ReggioBus;
 
@@ -46,22 +45,5 @@ public class Settings
             return true;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
-    }
-
-    const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", RunName = "ReggioBusWidget";
-    static string Command => "\"" + Environment.ProcessPath + "\"";
-    public static bool AutoStart
-    {
-        get
-        {
-            using var key = Registry.CurrentUser.OpenSubKey(RunKey);
-            return key?.GetValue(RunName) as string == Command;
-        }
-        set
-        {
-            using var key = Registry.CurrentUser.CreateSubKey(RunKey);
-            if (value) key.SetValue(RunName, Command);
-            else key.DeleteValue(RunName, false);
-        }
     }
 }

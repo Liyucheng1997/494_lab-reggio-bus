@@ -35,6 +35,7 @@ public partial class MainWindow : Window
     bool dragging;
     Wallpaper? wallpaper;
     long wallpaperDue;
+    readonly long opened = Environment.TickCount64;
 
     static long Clock => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
     long Now => Clock + skew;
@@ -197,7 +198,8 @@ public partial class MainWindow : Window
 
     async Task ReadWallpaper()
     {
-        wallpaperDue = Clock + 60; // An animated wallpaper changes all the time; once a minute is close enough.
+        // An animated wallpaper changes all the time; once a minute is close enough. Right after logon it may not be up yet.
+        wallpaperDue = Clock + (Environment.TickCount64 - opened < 60_000 ? 8 : 60);
         if (await Task.Run(Wallpaper.Read) is { } read && !retired) { wallpaper = read; Dress(); }
     }
 
@@ -400,7 +402,7 @@ public partial class MainWindow : Window
             new("MapPin", "设置站点…", () => OpenSettings(this, new RoutedEventArgs())),
             null,
             new("PinTop", "总在最前", () => { settings.Topmost = !settings.Topmost; settings.Save(); Topmost = settings.Topmost; Pin(); }, () => settings.Topmost),
-            new("Power", "开机自动启动", () => Settings.AutoStart = !Settings.AutoStart, () => Settings.AutoStart),
+            new("Power", "开机自动启动", () => AutoStart.Enabled = !AutoStart.Enabled, () => AutoStart.Enabled),
             null,
             new("LogOut", "退出", () => { Retire(); Application.Current.Shutdown(); }),
         ]);

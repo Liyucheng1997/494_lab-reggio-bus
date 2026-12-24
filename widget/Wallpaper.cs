@@ -95,6 +95,7 @@ public sealed class Wallpaper
     static IntPtr LiveWindow(int sw, int sh)
     {
         IntPtr found = 0, desktop = FindWindowEx(0, 0, "Progman", null);
+        if (desktop == 0) return 0; // Right after logon, before Explorer: this would search every window there is.
         GetWindowThreadProcessId(desktop, out var shell);
         bool Look(IntPtr h, IntPtr _)
         {
