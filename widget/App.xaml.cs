@@ -20,8 +20,8 @@ public partial class App : Application
         ApplyTheme();
         SystemEvents.UserPreferenceChanged += (_, _) => Dispatcher.BeginInvoke(ApplyTheme);
         // Explorer owns the desktop the window is pinned to. When it restarts, pin again or start over.
-        var guard = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4) };
-        guard.Tick += (_, _) => { if (widget is not { Alive: true }) Open(); else widget.Repin(); };
+        var guard = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        guard.Tick += (_, _) => { if (widget is not { Alive: true }) Open(); else widget.Watch(); };
         guard.Start();
         Open();
     }
@@ -46,6 +46,11 @@ public partial class App : Application
         Set("Accent", "#104F41", "#86CDB6");
         Set("OnAccent", "#FFFDF6", "#10241E");
         Set("Warn", "#C24012", "#FF9468");
-        Set("Rule", "#E9E5D7", "#2D3A35");
+        Set("Rule", "#C9CBBF", "#43524C");
+        Set("Count", "#CC4010", "#FF9468");
+        Set("Board", "#168264", "#5FC3A3");
+        Set("Chip", "#D9FFFDF6", "#D918211E");
+        Resources["HeroOpacity"] = dark ? .36 : .42;
+        widget?.Dress();
     }
 }

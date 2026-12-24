@@ -2,55 +2,105 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="雷焦公交小组件"
         Width="352" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="Transparent" Foreground="{DynamicResource Ink}"
         ResizeMode="NoResize" ShowInTaskbar="False" ShowActivated="False" UseLayoutRounding="True"
-        FontFamily="Segoe UI Variable Text, Segoe UI, Microsoft YaHei UI" FontSize="13">
+        FontFamily="{StaticResource Text}" FontSize="13">
   <Grid Margin="16">
-    <Border CornerRadius="20" Background="{DynamicResource Card}">
-      <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="3" Direction="270" Opacity=".2"/></Border.Effect>
-    </Border>
-    <Border x:Name="Card" CornerRadius="20" Background="{DynamicResource Card}" Padding="18,14,18,14">
-      <StackPanel>
-        <DockPanel>
-          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-            <Ellipse x:Name="Dot" Width="7" Height="7" Margin="0,1,6,0"/>
-            <TextBlock x:Name="Status" FontSize="12" Foreground="{DynamicResource Muted}"/>
-          </StackPanel>
-          <TextBlock x:Name="Heading" FontSize="15" FontWeight="SemiBold"/>
-        </DockPanel>
-
-        <StackPanel x:Name="Empty" Margin="0,10,0,2" Visibility="Collapsed">
-          <TextBlock x:Name="EmptyText" TextWrapping="Wrap" Foreground="{DynamicResource Muted}" LineHeight="20"/>
-          <Button x:Name="Setup" Content="选择站点" HorizontalAlignment="Left" Margin="0,12,0,2" Click="OpenSettings"
-                  Background="{DynamicResource Accent}" Foreground="{DynamicResource OnAccent}"/>
-        </StackPanel>
-
-        <StackPanel x:Name="Main">
-          <DockPanel Margin="0,4,0,8">
-            <StackPanel x:Name="Badges" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"/>
-            <TextBlock x:Name="Countdown" FontFamily="Segoe UI Variable Display, Segoe UI, Microsoft YaHei UI"/>
+    <!-- The ticket's outline, drawn by Outline(): rounded, with a notch at each end of the tear line.
+         On a Canvas, which takes no space, so an outline from a taller state can't hold the window open. -->
+    <Canvas>
+      <Path x:Name="Shell">
+        <Path.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="3" Direction="270" Opacity=".22"/></Path.Effect>
+      </Path>
+      <!-- Only with MacDesk: tint and top light over the blurred wallpaper. -->
+      <Path x:Name="Tint"/>
+      <Path x:Name="Sheen"/>
+    </Canvas>
+    <StackPanel x:Name="Ticket" VerticalAlignment="Top" Background="Transparent" SizeChanged="Outline">
+      <!-- Top half: the site's illustration as a pale backdrop. -->
+      <Grid x:Name="Hero" Height="142">
+        <Rectangle Opacity="{DynamicResource HeroOpacity}">
+          <!-- Fades towards the left, where the text is. -->
+          <Rectangle.OpacityMask>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+              <GradientStop Offset=".1" Color="#38000000"/><GradientStop Offset=".68" Color="#FF000000"/>
+            </LinearGradientBrush>
+          </Rectangle.OpacityMask>
+          <Rectangle.Fill>
+            <ImageBrush x:Name="Scene" ImageSource="assets/hero.png" Viewbox="0,.17,1,.71" Stretch="UniformToFill" AlignmentY="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+          </Rectangle.Fill>
+        </Rectangle>
+        <DockPanel x:Name="HeroText" Margin="18,14,14,12" LastChildFill="False">
+          <DockPanel DockPanel.Dock="Top">
+            <Border x:Name="Chip" DockPanel.Dock="Right" Background="{DynamicResource Chip}" CornerRadius="11" Padding="9,3,10,4" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal">
+                <Ellipse x:Name="Dot" Width="7" Height="7" Margin="0,1,6,0"/>
+                <TextBlock x:Name="Status" FontSize="12"/>
+              </StackPanel>
+            </Border>
+            <Viewbox Width="19" Height="19" Margin="0,0,8,0"><Path x:Name="HeadIcon" Style="{StaticResource Icon}"/></Viewbox>
+            <TextBlock x:Name="Heading" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
           </DockPanel>
-          <Grid>
-            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
-            <TextBlock x:Name="From" TextTrimming="CharacterEllipsis" Margin="0,0,12,0"/>
-            <TextBlock x:Name="Depart" Grid.Column="1" FontWeight="SemiBold" HorizontalAlignment="Right"/>
-            <TextBlock x:Name="To" Grid.Row="1" TextTrimming="CharacterEllipsis" Margin="0,4,12,0"/>
-            <TextBlock x:Name="Arrive" Grid.Row="1" Grid.Column="1" FontWeight="SemiBold" HorizontalAlignment="Right" Margin="0,4,0,0"/>
-          </Grid>
-          <TextBlock x:Name="Detail" Margin="0,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
-          <Border Background="{DynamicResource Fill}" CornerRadius="10" Padding="10,7" Margin="0,10,0,0">
-            <TextBlock x:Name="Position" FontSize="12" TextWrapping="Wrap"/>
-          </Border>
-          <TextBlock x:Name="Later" Margin="0,9,0,0" FontSize="12" Foreground="{DynamicResource Muted}"/>
-        </StackPanel>
+          <DockPanel x:Name="Next" DockPanel.Dock="Bottom">
+            <StackPanel x:Name="Badges" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Bottom" Margin="8,0,4,9"/>
+            <TextBlock x:Name="Countdown" VerticalAlignment="Bottom"/>
+          </DockPanel>
+        </DockPanel>
+      </Grid>
 
-        <Border x:Name="Other" BorderBrush="{DynamicResource Rule}" BorderThickness="0,1,0,0" Margin="0,12,0,0" Padding="0,10,0,0"
-                Background="Transparent" Cursor="Hand" ToolTip="点一下切换到这个方向">
+      <Line x:Name="Tear" X1="14" Stroke="{DynamicResource Rule}" StrokeThickness="1.5" StrokeDashArray="3 2.4" Margin="0,-.75,0,-.75"/>
+
+      <StackPanel x:Name="Empty" Margin="20,18,20,18" Visibility="Collapsed">
+        <TextBlock x:Name="EmptyText" FontSize="14" TextWrapping="Wrap" LineHeight="21"/>
+        <Button x:Name="Setup" Content="选择站点" HorizontalAlignment="Left" Margin="0,12,0,0" Click="OpenSettings"
+                Background="{DynamicResource Accent}" Foreground="{DynamicResource OnAccent}"/>
+      </StackPanel>
+
+      <StackPanel x:Name="Main" Margin="20,15,20,14">
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <Rectangle Grid.RowSpan="4" Width="2" HorizontalAlignment="Left" Margin="5,17,0,18" Fill="{DynamicResource Board}" Opacity=".35"/>
+
+          <Ellipse Width="12" Height="12" HorizontalAlignment="Left" Stroke="{DynamicResource Board}" StrokeThickness="3" Fill="{DynamicResource Card}"/>
+          <TextBlock x:Name="From" Grid.Column="1" FontSize="16" FontFamily="{StaticResource Number}" FontWeight="Bold" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+          <TextBlock x:Name="Depart" Grid.Column="2" FontSize="18" FontFamily="{StaticResource Number}" FontWeight="Bold" HorizontalAlignment="Right"/>
+
+          <TextBlock x:Name="Platform" Grid.Row="1" Grid.Column="1" FontSize="12" Foreground="{DynamicResource Muted}" LineHeight="18" TextTrimming="CharacterEllipsis" Margin="0,3,10,15"/>
+          <TextBlock x:Name="Late" Grid.Row="1" Grid.Column="2" FontSize="12" FontWeight="SemiBold" HorizontalAlignment="Right" Margin="0,2,0,14"/>
+
+          <Ellipse x:Name="ChangeMark" Grid.Row="2" Width="8" Height="8" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,5,0,0" Fill="{DynamicResource Board}"/>
+          <TextBlock x:Name="Change" Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Margin="0,0,10,14"/>
+          <TextBlock x:Name="ChangeTime" Grid.Row="2" Grid.Column="2" FontSize="14" FontFamily="{StaticResource Number}" FontWeight="Bold" HorizontalAlignment="Right"/>
+
+          <Rectangle Grid.Row="3" Width="12" Height="12" RadiusX="3" RadiusY="3" HorizontalAlignment="Left" Stroke="{DynamicResource Count}" StrokeThickness="3" Fill="{DynamicResource Card}"/>
+          <TextBlock x:Name="To" Grid.Row="3" Grid.Column="1" FontSize="16" FontFamily="{StaticResource Number}" FontWeight="Bold" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+          <TextBlock x:Name="Arrive" Grid.Row="3" Grid.Column="2" FontSize="18" FontFamily="{StaticResource Number}" FontWeight="Bold" HorizontalAlignment="Right"/>
+        </Grid>
+
+        <Border x:Name="Strip" Background="{DynamicResource Fill}" CornerRadius="12" Padding="12,9,12,10" Margin="0,15,0,0">
           <DockPanel>
-            <TextBlock x:Name="OtherTime" DockPanel.Dock="Right" FontWeight="SemiBold"/>
-            <TextBlock x:Name="OtherName" Foreground="{DynamicResource Muted}"/>
+            <Viewbox Width="22" Height="22" Margin="0,0,11,0"><Path x:Name="BusIcon" Style="{StaticResource Icon}" Data="{StaticResource BusFront}"/></Viewbox>
+            <DockPanel VerticalAlignment="Center">
+              <TextBlock x:Name="PositionNote" DockPanel.Dock="Bottom" FontSize="12" Foreground="{DynamicResource Muted}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+              <TextBlock x:Name="Position" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+            </DockPanel>
           </DockPanel>
         </Border>
+
+        <DockPanel x:Name="Later" Margin="0,13,0,0">
+          <TextBlock Text="后续班次" FontSize="12" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"/>
+          <StackPanel x:Name="LaterTimes" Orientation="Horizontal" HorizontalAlignment="Right"/>
+        </DockPanel>
       </StackPanel>
-    </Border>
+
+      <Border x:Name="Other" Background="{DynamicResource Fill}" Padding="20,11,18,12" Cursor="Hand" ToolTip="点一下切换到这个方向">
+        <DockPanel>
+          <Viewbox DockPanel.Dock="Right" Width="15" Height="15" Margin="12,0,0,0"><Path Style="{StaticResource Icon}" Data="{StaticResource Swap}"/></Viewbox>
+          <StackPanel x:Name="OtherTimes" DockPanel.Dock="Right" Orientation="Horizontal"/>
+          <Viewbox Width="15" Height="15" Margin="0,0,9,0"><Path x:Name="OtherIcon" Style="{StaticResource Icon}"/></Viewbox>
+          <TextBlock x:Name="OtherName" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </DockPanel>
+      </Border>
+    </StackPanel>
+    <Canvas IsHitTestVisible="False"><Path x:Name="Edge" StrokeThickness="1"/></Canvas>
   </Grid>
 </Window>

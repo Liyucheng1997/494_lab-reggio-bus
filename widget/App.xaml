@@ -8,7 +8,36 @@
     <SolidColorBrush x:Key="Accent" Color="#104F41"/>
     <SolidColorBrush x:Key="OnAccent" Color="#FFFDF6"/>
     <SolidColorBrush x:Key="Warn" Color="#C24012"/>
-    <SolidColorBrush x:Key="Rule" Color="#E9E5D7"/>
+    <SolidColorBrush x:Key="Rule" Color="#C9CBBF"/>
+    <SolidColorBrush x:Key="Count" Color="#CC4010"/>
+    <SolidColorBrush x:Key="Board" Color="#168264"/>
+    <SolidColorBrush x:Key="Chip" Color="#D9FFFDF6"/>
+    <system:Double x:Key="HeroOpacity" xmlns:system="clr-namespace:System;assembly=System.Runtime">.42</system:Double>
+
+    <!-- The site's typeface for figures and Italian names; Chinese falls through to the system font. -->
+    <FontFamily x:Key="Number">./assets/#Manrope Number, Segoe UI, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="Text">./assets/#Manrope Text, Segoe UI, Microsoft YaHei UI</FontFamily>
+
+    <!-- Lucide icons (ISC licence), as on the site, on a 24 × 24 grid. -->
+    <Geometry x:Key="House">M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z</Geometry>
+    <Geometry x:Key="Briefcase">M12 12h.01M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M22 13a18.15 18.15 0 0 1-20 0M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z</Geometry>
+    <Geometry x:Key="BusFront">M4 6 2 7M10 6h4M22 7l-2-1M6 3h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM4 11h16M8 15h.01M16 15h.01M6 19v2M18 21v-2</Geometry>
+    <Geometry x:Key="Swap">M21 16l-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16</Geometry>
+    <Geometry x:Key="Refresh">M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5</Geometry>
+    <Geometry x:Key="Globe">M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0zM12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20</Geometry>
+    <Geometry x:Key="MapPin">M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0zM15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0z</Geometry>
+    <Geometry x:Key="PinTop">M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z</Geometry>
+    <Geometry x:Key="Power">M12 2v10M18.4 6.6a9 9 0 1 1-12.77.04</Geometry>
+    <Geometry x:Key="LogOut">M16 17l5-5-5-5M21 12H9M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4</Geometry>
+    <Style x:Key="Icon" TargetType="Path">
+      <Setter Property="Width" Value="24"/>
+      <Setter Property="Height" Value="24"/>
+      <Setter Property="Stroke" Value="{DynamicResource Ink}"/>
+      <Setter Property="StrokeThickness" Value="2"/>
+      <Setter Property="StrokeStartLineCap" Value="Round"/>
+      <Setter Property="StrokeEndLineCap" Value="Round"/>
+      <Setter Property="StrokeLineJoin" Value="Round"/>
+    </Style>
 
     <Style TargetType="TextBlock">
       <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
